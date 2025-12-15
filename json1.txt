@@ -1,0 +1,52 @@
+function convertToBase10(value,base){
+        return parseInt(value,base);
+}
+function lagrangeInterpolation(points){
+         const k=points.length;
+         let secret=0;
+         for (let i=k;i++){
+              let xi=points[i].x;
+              let yi=points[i].y;
+              let li=1;
+              for(let j=0;j<k;j++){
+                  if(i!==j){
+                     let xj=points[j].x;
+                     li*=(-xj)/(xi-xj);
+                  }
+              } 
+              secret+=yi*li;
+         }
+         return Math.round(secret);
+}
+function solveSecret(testCase){
+             const n = testCase.keys.n;
+    const k = testCase.keys.k;
+    
+    const points = [];
+    
+    
+    for (let i = 1; i <= n; i++) {
+        if (testCase[i]) {
+            const base = parseInt(testCase[i].base);
+            const value = testCase[i].value;
+            const y = convertToBase10(value, base);
+            
+            points.push({ x: i, y: y });
+            console.log(`Point (${i}, ${y})`);
+        }
+    }
+    
+    return secret;
+}
+
+console.log("=== Test Case 1 ===");
+const secret1 = solveSecret(testCase1);
+console.log(`\n✓ SECRET (constant term): ${secret1}\n`);
+console.log("=" .repeat(50));
+
+console.log("\n=== Test Case 2 ===");
+const secret2 = solveSecret(testCase2);
+console.log(`\n✓ SECRET (constant term): ${secret2}`);
+
+   
+
